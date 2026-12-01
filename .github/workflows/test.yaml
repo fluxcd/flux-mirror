@@ -18,11 +18,11 @@ jobs:
           - 5050:5000
     steps:
       - name: Test suite setup
-        uses: fluxcd/gha-workflows/.github/actions/setup-kubernetes@v0.16.0
+        uses: fluxcd/gha-workflows/.github/actions/setup-kubernetes@v0.17.0
         with:
           go-version: 1.27.x
       - name: Setup Cosign
-        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Run tests
         run: make test
       - name: Run linters
