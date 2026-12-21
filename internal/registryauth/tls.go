@@ -17,7 +17,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 
 	"github.com/fluxcd/pkg/runtime/secrets"
-	fluxspiffe "github.com/fluxcd/pkg/spiffe"
+	"github.com/fluxcd/pkg/spiffe"
 	"github.com/spiffe/go-spiffe/v2/workloadapi"
 
 	apiv1 "github.com/fluxcd/flux-mirror/api/v1beta2"
@@ -96,7 +96,7 @@ func NewTLSTransport(ctx context.Context, inner http.RoundTripper, hosts []apiv1
 					return nil, nil, fmt.Errorf("host %q: tls: spiffe: create X.509 source: %w", h.Host, err)
 				}
 			}
-			tlsCfg, err = fluxspiffe.BuildTLSConfig(spiffeSrc, trimAll(h.TLS.SPIFFE.ServerIDs)...)
+			tlsCfg, err = spiffe.BuildTLSConfig(spiffeSrc, trimAll(h.TLS.SPIFFE.ServerIDs)...)
 		case inline:
 			tlsCfg, err = tlsConfigFromInline(ctx, *h.TLS)
 		default:
